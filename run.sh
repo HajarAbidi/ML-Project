@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# Lancer l'API FastAPI
+
+
+#!/usr/bin/env bash
+source .venv/bin/activate
+uvicorn app.main:app --reload --port 8000

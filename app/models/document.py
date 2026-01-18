@@ -12,5 +12,6 @@ class DocumentModel(BaseModel):
     size_bytes: int
     document_type: Optional[str] = None  # "id_card" | "bank_rib" | "invoice" | "attestation"
     ocr_text: Optional[str] = None
+    status: Optional[str] = None
     fields: Optional[dict] = None  # {"iban": "...", "total": "..."}
     boxes: Optional[List[FieldBBox]] = None

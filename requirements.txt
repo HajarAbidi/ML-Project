@@ -5,3 +5,41 @@ pydantic
 pymongo
 python-dotenv
 motor
+pytesseract
+Pillow
+
+# Framework principal
+fastapi
+
+# Serveur ASGI avec support complet (recommandé pour FastAPI)
+uvicorn[standard]
+
+# Gestion des fichiers uploadés (multipart/form-data)
+python-multipart
+
+# Validation et sérialisation des données
+pydantic
+
+# Client MongoDB classique
+pymongo
+
+# Variables d'environnement (.env)
+python-dotenv
+
+# Driver asynchrone pour MongoDB (utilisé avec FastAPI)
+motor
+
+# OCR (Tesseract)
+pytesseract
+
+# Manipulation d’images (nécessaire pour OCR et tests)
+Pillow
+
+# Tests unitaires
+pytest
+httpx
+
+# Outils supplémentaires utilisés
+anyio
+pluggy
+pytest-asyncio

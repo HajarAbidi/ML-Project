@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from fastapi import APIRouter,HTTPException
+from bson import ObjectId
 from app.db.mongo import db
 from app.models.document import DocumentModel
 
@@ -12,3 +13,12 @@ async def list_documents():
         d.pop("_id", None)
         docs.append(DocumentModel(**d))
     return docs
+
+@router.get("/{doc_id}", response_model=DocumentModel) 
+async def get_document(doc_id: str): 
+    doc = await db.documents.find_one({"_id": ObjectId(doc_id)}) 
+    if not doc: 
+        raise HTTPException(status_code=404, detail="Document not found")
+    doc["id"] = str(doc["_id"]) 
+    doc.pop("_id", None) 
+    return DocumentModel(**doc)

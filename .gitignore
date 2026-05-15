@@ -15,3 +15,6 @@ Untitled2.ipynb
 __pycache__/
 *.pyc
 .env
+
+# Virtual environment
+venv/

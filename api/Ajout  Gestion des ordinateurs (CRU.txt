@@ -1,0 +1,160 @@
+Ajout / Gestion des ordinateurs (CRUD complet) ✅
+
+Ajout / Gestion des imprimantes (CRUD complet) ✅
+
+Vérification des doublons sur numéro d’inventaire ✅
+
+Notifications côté responsable fonctionnelles ✅
+
+Affichage des notifications dans la page Notifications ✅
+
+Affectation des ressources à un département ou à une personne ✅
+
+Validation des champs obligatoires dans les formulaires ✅Windows PowerShell
+Copyright (C) Microsoft Corporation. Tous droits réservés.
+
+Installez la dernière version de PowerShell pour de nouvelles fonctionnalités et améliorations ! https://aka.ms/PSWindows
+
+PS C:\WINDOWS\system32> docker run -d --name mongodb-monitoring -p 27017:27017 mongo:6
+Unable to find image 'mongo:6' locally
+6: Pulling from library/mongo
+a44afe9952bf: Pull complete
+3c99b8c985d2: Pull complete
+7b14d5e3f398: Pull complete
+5ca411ad8051: Pull complete
+baf1f36682ef: Pull complete
+e73078607ea4: Pull complete
+9826927a661f: Pull complete
+7e49dc6156b0: Pull complete
+Digest: sha256:03cda579c8caad6573cb98c2b3d5ff5ead452a6450561129b89595b4b9c18de2
+Status: Downloaded newer image for mongo:6
+fcf51f6b2f8de12b7af114d53012f51fc55231b1a731aaed5419a2855cb78f88
+PS C:\WINDOWS\system32> curl.exe http://localhost:8002/
+{"message":"Monitoring Micro-service API","version":"1.0.0","status":"running","timestamp":"2026-01-31T22:41:52.157157"}
+PS C:\WINDOWS\system32> curl.exe http://localhost:8002/health
+{"status":"unhealthy","error":"Database objects do not implement truth value testing or bool(). Please compare with None instead: database is not None","timestamp":"2026-01-31T22:42:32.671364"}
+PS C:\WINDOWS\system32> curl.exe http://localhost:8002/health
+{"status":"healthy","database":"connected","service":"monitoring-service","timestamp":"2026-01-31T22:46:54.243669"}
+PS C:\WINDOWS\system32> @'
+>> Write-Host "=== TEST COMPLET DE TOUS LES SERVICES ===" -ForegroundColor Cyan
+>> Write-Host "Date: $(Get-Date -Format ''yyyy-MM-dd HH:mm:ss'')" -ForegroundColor White
+>>
+>> $services = @(
+>>     @{Name="Authentication"; URL="http://localhost:8000/health"},
+>>     @{Name="Device Management"; URL="http://localhost:8001/health"},
+>>     @{Name="Monitoring"; URL="http://localhost:8002/health"}
+>> )
+>>
+>> foreach ($service in $services) {
+>>     Write-Host "`nTesting $($service.Name)..." -ForegroundColor Yellow
+>>
+>>     try {
+>>         $response = Invoke-RestMethod -Uri $service.URL -UseBasicParsing -TimeoutSec 3
+>>         Write-Host "  ✅ $($response.status)" -ForegroundColor Green
+>>     } catch {
+>>         Write-Host "  ❌ OFFLINE" -ForegroundColor Red
+>>     }
+>> }
+>>
+>> Write-Host "`n=== RÉSULTAT ===" -ForegroundColor Cyan
+>> Write-Host "Si tu vois 3 ✅ : PROJET PRÊT !" -ForegroundColor Green
+>> Write-Host "Sinon, démarre les services manuellement." -ForegroundColor Yellow
+>> '@ | Out-File -FilePath test.ps1 -Encoding UTF8
+Out-File : L'accès au chemin d'accès 'C:\WINDOWS\system32\test.ps1' est refusé.
+Au caractère Ligne:25 : 6
++ '@ | Out-File -FilePath test.ps1 -Encoding UTF8
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Out-File], UnauthorizedAccessException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.OutFileCommand
+
+PS C:\WINDOWS\system32> Write-Host "=== TEST DES 3 MICROSERVICES ===" -ForegroundColor Cyan
+=== TEST DES 3 MICROSERVICES ===
+PS C:\WINDOWS\system32> Write-Host "Vérification: $(Get-Date -Format 'HH:mm:ss')" -ForegroundColor White
+Vérification: 22:54:28
+PS C:\WINDOWS\system32> Write-Host ""
+
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> # Test Auth Service (port 8000)
+PS C:\WINDOWS\system32> Write-Host "1. 🔐 Authentication Service (port 8000)..." -NoNewline -ForegroundColor Yellow
+1. 🔐 Authentication Service (port 8000)...
+PS C:\WINDOWS\system32> try {
+>>     $auth = Invoke-RestMethod -Uri "http://localhost:8000/health" -UseBasicParsing -TimeoutSec 2
+>>     Write-Host " ✅ $($auth.status)" -ForegroundColor Green
+>> } catch {
+>>     Write-Host " ❌ NON DÉMARRÉ" -ForegroundColor Red
+>> }
+ ❌ NON DÉMARRÉ
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> # Test Device Management (port 8001)
+PS C:\WINDOWS\system32> Write-Host "2. 📱 Device Management (port 8001)..." -NoNewline -ForegroundColor Yellow
+2. 📱 Device Management (port 8001)...
+PS C:\WINDOWS\system32> try {
+>>     $device = Invoke-RestMethod -Uri "http://localhost:8001/health" -UseBasicParsing -TimeoutSec 2
+>>     Write-Host " ✅ $($device.status)" -ForegroundColor Green
+>> } catch {
+>>     Write-Host " ❌ NON DÉMARRÉ" -ForegroundColor Red
+>> }
+ ❌ NON DÉMARRÉ
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> # Test Monitoring (port 8002)
+PS C:\WINDOWS\system32> Write-Host "3. 📊 Monitoring Service (port 8002)..." -NoNewline -ForegroundColor Yellow
+3. 📊 Monitoring Service (port 8002)...
+PS C:\WINDOWS\system32> try {
+>>     $monitoring = Invoke-RestMethod -Uri "http://localhost:8002/health" -UseBasicParsing -TimeoutSec 2
+>>     Write-Host " ✅ $($monitoring.status)" -ForegroundColor Green
+>> } catch {
+>>     Write-Host " ❌ NON DÉMARRÉ" -ForegroundColor Red
+>> }
+ ❌ NON DÉMARRÉ
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Write-Host ""
+
+PS C:\WINDOWS\system32> Write-Host "=== RÉSULTAT ===" -ForegroundColor Cyan
+=== RÉSULTAT ===
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> # Compter les succès
+PS C:\WINDOWS\system32> $success = 0
+PS C:\WINDOWS\system32> if ($auth -and $auth.status -eq "healthy") { $success++ }
+PS C:\WINDOWS\system32> if ($device -and $device.status -eq "healthy") { $success++ }
+PS C:\WINDOWS\system32> if ($monitoring -and $monitoring.status -eq "healthy") { $success++ }
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> if ($success -eq 3) {
+>>     Write-Host "🎉🎉🎉 TOUS LES 3 SERVICES FONCTIONNENT ! 🎉🎉🎉" -ForegroundColor Green
+>>     Write-Host "✅ Projet 100% prêt pour la présentation du 4 février !" -ForegroundColor Cyan
+>> } else {
+>>     Write-Host "⚠️  Seulement $success/3 services fonctionnent" -ForegroundColor Red
+>>     Write-Host "Démarre les services manuellement :" -ForegroundColor Yellow
+>>     Write-Host "  - Auth: cd auth-service; python main.py" -ForegroundColor Gray
+>>     Write-Host "  - Device: cd device-management; python main.py" -ForegroundColor Gray
+>>     Write-Host "  - Monitoring: cd ms_monitoring; python main.py" -ForegroundColor Gray
+>> }
+⚠️  Seulement 0/3 services fonctionnent
+Démarre les services manuellement :
+  - Auth: cd auth-service; python main.py
+  - Device: cd device-management; python main.py
+  - Monitoring: cd ms_monitoring; python main.py
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Write-Host ""
+
+PS C:\WINDOWS\system32> Write-Host "=== DOCUMENTATION ===" -ForegroundColor Cyan
+=== DOCUMENTATION ===
+PS C:\WINDOWS\system32> Write-Host "Swagger UI:" -ForegroundColor White
+Swagger UI:
+PS C:\WINDOWS\system32> Write-Host "  • Auth: http://localhost:8000/docs" -ForegroundColor Gray
+  • Auth: http://localhost:8000/docs
+PS C:\WINDOWS\system32> Write-Host "  • Device: http://localhost:8001/docs" -ForegroundColor Gray
+  • Device: http://localhost:8001/docs
+PS C:\WINDOWS\system32> Write-Host "  • Monitoring: http://localhost:8002/docs" -ForegroundColor Gray
+  • Monitoring: http://localhost:8002/docs
+PS C:\WINDOWS\system32> Write-Host "  • RabbitMQ: http://localhost:15672 (admin/1234)" -ForegroundColor Gray
+  • RabbitMQ: http://localhost:15672 (admin/1234)
+PS C:\WINDOWS\system32> docker start postgres-auth
+postgres-auth
+PS C:\WINDOWS\system32> docker start postgres-device
+postgres-device
+PS C:\WINDOWS\system32> docker ps
+CONTAINER ID   IMAGE                COMMAND                  CREATED          STATUS          PORTS                                             NAMES
+fcf51f6b2f8d   mongo:6              "docker-entrypoint.s…"   29 minutes ago   Up 29 minutes   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp   mongodb-monitoring
+fb99aa6445cd   postgres:15-alpine   "docker-entrypoint.s…"   2 days ago       Up 11 seconds   0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp       postgres-device
+c17eb7159cab   postgres:15-alpine   "docker-entrypoint.s…"   3 days ago       Up 27 seconds   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp       postgres-auth
+PS C:\WINDOWS\system32>

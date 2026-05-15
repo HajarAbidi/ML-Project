@@ -1,0 +1,62 @@
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Projet.Data;
+using Projet.Domain;
+using Projet.Domain.enums;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Projet.Pages.ResponsableRessources
+{
+    public class IndexModel : PageModel
+    {
+        private readonly IBesoinDao _besoinDao;
+        private readonly INotificationDao _notificationDao;
+        // private readonly IDepartementDao _departementDao; // 🔹 Commenté pour l'instant
+
+        public List<BesoinViewModel> BesoinsEnvoyes { get; set; } = new List<BesoinViewModel>();
+        public List<Notification> Notifications { get; set; } = new List<Notification>();
+
+        public IndexModel()
+        {
+            _besoinDao = new BesoinDaoDB();
+            _notificationDao = new NotificationDaoDB();
+            // _departementDao = new DepartementDB(); // 🔹 Commenté pour l'instant
+        }
+
+        public void OnGet()
+        {
+            Notifications = _notificationDao.GetNotifications(Role.ResponsableRessources)
+                             ?? new List<Notification>();
+
+            var besoins = _besoinDao.GetBesoinsEnvoyes() ?? new List<Besoin>();
+
+            // 🔹 Départements désactivés temporairement
+            // var departements = _departementDao.GetDepartements() ?? new List<Departement>();
+
+            BesoinsEnvoyes = besoins.Select(b => new BesoinViewModel
+            {
+                Code = b.Code,
+                DepartementId = b.DepartementId,
+                TypeRessource = b.TypeRessource ?? "",
+                Quantite = b.Quantite,
+                Statut = b.Statut,
+                AppelOffreId = b.AppelOffreId,
+
+                // 🔹 Nom du département désactivé temporairement
+                NomDepartement = "Inconnu" 
+                // NomDepartement = departements.FirstOrDefault(d => d.Id == b.DepartementId)?.Nom ?? "Inconnu"
+            }).ToList();
+        }
+    }
+
+    public class BesoinViewModel
+    {
+        public int Code { get; set; }
+        public int DepartementId { get; set; }
+        public string NomDepartement { get; set; } = string.Empty;
+        public string TypeRessource { get; set; } = string.Empty;
+        public int Quantite { get; set; }
+        public StatutBesoin Statut { get; set; }
+        public int? AppelOffreId { get; set; }
+    }
+}

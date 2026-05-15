@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - IoT Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">🌐 IoT Manager</h1>
+            <div class="flex items-center gap-4">
+                <span id="userInfo" class="text-gray-600"></span>
+                <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+                    Déconnexion
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Appareils</p>
+                        <p id="totalDevices" class="text-3xl font-bold text-blue-600">0</p>
+                    </div>
+                    <div class="text-4xl">📱</div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Appareils Actifs</p>
+                        <p id="activeDevices" class="text-3xl font-bold text-green-600">0</p>
+                    </div>
+                    <div class="text-4xl">✅</div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Appareils Inactifs</p>
+                        <p id="inactiveDevices" class="text-3xl font-bold text-red-600">0</p>
+                    </div>
+                    <div class="text-4xl">❌</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Mes Appareils IoT</h2>
+                <button onclick="showAddDeviceModal()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                    ➕ Ajouter un appareil
+                </button>
+            </div>
+            
+            <!-- Devices List -->
+            <div id="devicesList" class="space-y-3">
+                <!-- Les appareils seront chargés ici -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Add Device -->
+    <div id="addDeviceModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-lg w-96">
+            <h2 class="text-2xl font-bold mb-4">Ajouter un appareil</h2>
+            
+            <form id="addDeviceForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Nom de l'appareil</label>
+                    <input type="text" id="deviceName" required 
+                           class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1">Type</label>
+                    <select id="deviceType" class="w-full px-3 py-2 border rounded-lg">
+                        <option value="sensor">Capteur</option>
+                        <option value="actuator">Actionneur</option>
+                        <option value="controller">Contrôleur</option>
+                        <option value="gateway">Passerelle</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1">Localisation</label>
+                    <input type="text" id="deviceLocation" required 
+                           class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">
+                        Ajouter
+                    </button>
+                    <button type="button" onclick="hideAddDeviceModal()" 
+                            class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let token = localStorage.getItem('iot_token');
+
+        // Vérifier si connecté
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Charger les données au démarrage
+        window.onload = () => {
+            loadUserInfo();
+            loadDevices();
+        };
+
+        async function loadUserInfo() {
+            try {
+                const response = await fetch(`${API_URL}/users/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                document.getElementById('userInfo').textContent = `👤 ${data.user_id}`;
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        async function loadDevices() {
+            try {
+                const response = await fetch(`${API_URL}/devices`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const devices = await response.json();
+                
+                // Mettre à jour les stats
+                document.getElementById('totalDevices').textContent = devices.length;
+                const active = devices.filter(d => d.status === 'active').length;
+                document.getElementById('activeDevices').textContent = active;
+                document.getElementById('inactiveDevices').textContent = devices.length - active;
+                
+                // Afficher les appareils
+                displayDevices(devices);
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        function displayDevices(devices) {
+            const container = document.getElementById('devicesList');
+            
+            if (devices.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">Aucun appareil enregistré</p>';
+                return;
+            }
+            
+            container.innerHTML = devices.map(device => `
+                <div class="border rounded-lg p-4 hover:bg-gray-50 flex justify-between items-center">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">${getDeviceIcon(device.device_type)}</span>
+                            <div>
+                                <h3 class="font-semibold text-lg">${device.device_name}</h3>
+                                <p class="text-sm text-gray-500">📍 ${device.location}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-full text-sm ${device.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                            ${device.status === 'active' ? '✅ Actif' : '❌ Inactif'}
+                        </span>
+                        <button onclick="deleteDevice('${device.device_id}')" class="text-red-500 hover:text-red-700">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getDeviceIcon(type) {
+            const icons = {
+                'sensor': '🌡️',
+                'actuator': '🔌',
+                'controller': '🎛️',
+                'gateway': '📡'
+            };
+            return icons[type] || '📱';
+        }
+
+        function showAddDeviceModal() {
+            document.getElementById('addDeviceModal').classList.remove('hidden');
+        }
+
+        function hideAddDeviceModal() {
+            document.getElementById('addDeviceModal').classList.add('hidden');
+            document.getElementById('addDeviceForm').reset();
+        }
+
+        document.getElementById('addDeviceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const deviceData = {
+                device_name: document.getElementById('deviceName').value,
+                device_type: document.getElementById('deviceType').value,
+                location: document.getElementById('deviceLocation').value,
+                status: 'active'
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/devices`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(deviceData)
+                });
+                
+                if (response.ok) {
+                    hideAddDeviceModal();
+                    loadDevices();
+                    alert('✅ Appareil ajouté avec succès !');
+                } else {
+                    alert('❌ Erreur lors de l\'ajout');
+                }
+            } catch (error) {
+                alert('❌ Erreur de connexion au serveur');
+            }
+        });
+
+        async function deleteDevice(deviceId) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer cet appareil ?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/devices/${deviceId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    loadDevices();
+                    alert('✅ Appareil supprimé avec succès !');
+                } else {
+                    alert('❌ Erreur lors de la suppression');
+                }
+            } catch (error) {
+                alert('❌ Erreur de connexion au serveur');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('iot_token');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

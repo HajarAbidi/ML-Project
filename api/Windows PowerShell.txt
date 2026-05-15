@@ -1,0 +1,456 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Tous droits réservés.
+
+Installez la dernière version de PowerShell pour de nouvelles fonctionnalités et améliorations ! https://aka.ms/PSWindows
+
+PS C:\WINDOWS\System32> multipass list
+Name                    State             IPv4             Image
+primary                 Running           172.20.218.82    Ubuntu 24.04 LTS
+moral-husky             Running           172.20.214.109   Ubuntu 24.04 LTS
+                                          10.140.144.1
+test-vm                 Running           172.20.210.41    Ubuntu 24.04 LTS
+PS C:\WINDOWS\System32> multipass stop moral-husky test-vm
+PS C:\WINDOWS\System32> multipass delete moral-husky test-vm
+PS C:\WINDOWS\System32> multipass list
+Name                    State             IPv4             Image
+primary                 Running           172.20.218.82    Ubuntu 24.04 LTS
+moral-husky             Deleted           --               Ubuntu 24.04 LTS
+test-vm                 Deleted           --               Ubuntu 24.04 LTS
+PS C:\WINDOWS\System32> multipass purge
+PS C:\WINDOWS\System32> multipass list
+Name                    State             IPv4             Image
+primary                 Running           172.20.218.82    Ubuntu 24.04 LTS
+PS C:\WINDOWS\System32> multipass shell primary
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-87-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Nov 20 15:03:06 CET 2025
+
+  System load:  0.0               Processes:             100
+  Usage of /:   49.5% of 3.80GB   Users logged in:       0
+  Memory usage: 24%               IPv4 address for eth0: 172.20.218.82
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+3 updates can be applied immediately.
+3 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Thu Nov 13 15:40:34 2025 from 172.20.64.1
+ubuntu@primary:~$ sudo apt-get update && sudo apt-get upgrade -y
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1611 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1311 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en [302 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [175 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 c-n-f Metadata [15.7 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1500 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [304 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [378 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata [31.4 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2289 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [519 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Components [212 B]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [5808 B]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:19 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [7156 B]
+Get:20 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [11.0 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [212 B]
+Get:22 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+Get:23 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [216 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [21.5 kB]
+Get:25 http://security.ubuntu.com/ubuntu noble-security/main amd64 c-n-f Metadata [9420 B]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [909 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [205 kB]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [52.3 kB]
+Get:29 http://security.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata [19.4 kB]
+Get:30 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2146 kB]
+Get:31 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [488 kB]
+Get:32 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Components [212 B]
+Get:33 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [5956 B]
+Get:34 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Components [208 B]
+Fetched 12.9 MB in 44s (292 kB/s)
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+The following packages have been kept back:
+  linux-headers-generic linux-headers-virtual linux-image-virtual linux-virtual
+The following packages will be upgraded:
+  gir1.2-packagekitglib-1.0 libdrm-common libdrm2 libpackagekit-glib2-18 libpython3-stdlib linux-libc-dev
+  linux-tools-common packagekit packagekit-tools python3 python3-minimal snapd
+12 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+Need to get 37.5 MB/37.5 MB of archives.
+After this operation, 560 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm-common all 2.4.122-1~ubuntu0.24.04.2 [8464 B]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdrm2 amd64 2.4.122-1~ubuntu0.24.04.2 [40.6 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpackagekit-glib2-18 amd64 1.2.8-2ubuntu1.4 [120 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gir1.2-packagekitglib-1.0 amd64 1.2.8-2ubuntu1.4 [25.6 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 linux-libc-dev amd64 6.8.0-88.89 [1932 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 linux-tools-common all 6.8.0-88.89 [773 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 packagekit-tools amd64 1.2.8-2ubuntu1.4 [28.3 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 packagekit amd64 1.2.8-2ubuntu1.4 [434 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 snapd amd64 2.72+ubuntu24.04 [34.1 MB]
+Fetched 37.5 MB in 32s (1157 kB/s)
+(Reading database ... 74850 files and directories currently installed.)
+Preparing to unpack .../python3-minimal_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3-minimal (3.12.3-0ubuntu2.1) over (3.12.3-0ubuntu2) ...
+Setting up python3-minimal (3.12.3-0ubuntu2.1) ...
+(Reading database ... 74850 files and directories currently installed.)
+Preparing to unpack .../00-python3_3.12.3-0ubuntu2.1_amd64.deb ...
+running python pre-rtupdate hooks for python3.12...
+Unpacking python3 (3.12.3-0ubuntu2.1) over (3.12.3-0ubuntu2) ...
+Preparing to unpack .../01-libpython3-stdlib_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) over (3.12.3-0ubuntu2) ...
+Preparing to unpack .../02-libdrm-common_2.4.122-1~ubuntu0.24.04.2_all.deb ...
+Unpacking libdrm-common (2.4.122-1~ubuntu0.24.04.2) over (2.4.122-1~ubuntu0.24.04.1) ...
+Preparing to unpack .../03-libdrm2_2.4.122-1~ubuntu0.24.04.2_amd64.deb ...
+Unpacking libdrm2:amd64 (2.4.122-1~ubuntu0.24.04.2) over (2.4.122-1~ubuntu0.24.04.1) ...
+Preparing to unpack .../04-libpackagekit-glib2-18_1.2.8-2ubuntu1.4_amd64.deb ...
+Unpacking libpackagekit-glib2-18:amd64 (1.2.8-2ubuntu1.4) over (1.2.8-2ubuntu1.2) ...
+Preparing to unpack .../05-gir1.2-packagekitglib-1.0_1.2.8-2ubuntu1.4_amd64.deb ...
+Unpacking gir1.2-packagekitglib-1.0 (1.2.8-2ubuntu1.4) over (1.2.8-2ubuntu1.2) ...
+Preparing to unpack .../06-linux-libc-dev_6.8.0-88.89_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.8.0-88.89) over (6.8.0-87.88) ...
+Preparing to unpack .../07-linux-tools-common_6.8.0-88.89_all.deb ...
+Unpacking linux-tools-common (6.8.0-88.89) over (6.8.0-87.88) ...
+Preparing to unpack .../08-packagekit-tools_1.2.8-2ubuntu1.4_amd64.deb ...
+Unpacking packagekit-tools (1.2.8-2ubuntu1.4) over (1.2.8-2ubuntu1.2) ...
+Preparing to unpack .../09-packagekit_1.2.8-2ubuntu1.4_amd64.deb ...
+Unpacking packagekit (1.2.8-2ubuntu1.4) over (1.2.8-2ubuntu1.2) ...
+Preparing to unpack .../10-snapd_2.72+ubuntu24.04_amd64.deb ...
+Unpacking snapd (2.72+ubuntu24.04) over (2.71+ubuntu24.04) ...
+Setting up snapd (2.72+ubuntu24.04) ...
+snapd.failure.service is a disabled or a static unit not running, not starting it.
+snapd.gpio-chardev-setup.target is a disabled or a static unit not running, not starting it.
+snapd.snap-repair.service is a disabled or a static unit not running, not starting it.
+Setting up linux-libc-dev:amd64 (6.8.0-88.89) ...
+Setting up libpackagekit-glib2-18:amd64 (1.2.8-2ubuntu1.4) ...
+Setting up gir1.2-packagekitglib-1.0 (1.2.8-2ubuntu1.4) ...
+Setting up packagekit (1.2.8-2ubuntu1.4) ...
+Setting up libdrm-common (2.4.122-1~ubuntu0.24.04.2) ...
+Setting up linux-tools-common (6.8.0-88.89) ...
+Setting up libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
+Setting up packagekit-tools (1.2.8-2ubuntu1.4) ...
+Setting up python3 (3.12.3-0ubuntu2.1) ...
+running python rtupdate hooks for python3.12...
+running python post-rtupdate hooks for python3.12...
+Setting up libdrm2:amd64 (2.4.122-1~ubuntu0.24.04.2) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for dbus (1.14.10-4ubuntu4.1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.6) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+ubuntu@primary:~$ sudo apt-get list |grep ^nginx
+E: Invalid operation list
+ubuntu@primary:~$ sudo apt list |grep ^nginx
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+nginx-common/noble-updates,noble-security 1.24.0-2ubuntu7.5 all
+nginx-confgen/noble 2.1-1 amd64
+nginx-core/noble-updates,noble-security 1.24.0-2ubuntu7.5 all
+nginx-dev/noble-updates,noble-security 1.24.0-2ubuntu7.5 all
+nginx-doc/noble-updates,noble-security 1.24.0-2ubuntu7.5 all
+nginx-extras/noble-updates,noble-security 1.24.0-2ubuntu7.5 amd64
+nginx-full/noble-updates,noble-security 1.24.0-2ubuntu7.5 all
+nginx-light/noble-updates,noble-security 1.24.0-2ubuntu7.5 all
+nginx/noble-updates,noble-security 1.24.0-2ubuntu7.5 amd64
+ubuntu@primary:~$ sudo apt list --installed|grep ^nginx
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+ubuntu@primary:~$ sudo dpkg -l |grep nginx
+ubuntu@primary:~$ sudo apt-get install nginx
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  nginx-common
+Suggested packages:
+  fcgiwrap nginx-doc ssl-cert
+The following NEW packages will be installed:
+  nginx nginx-common
+0 upgraded, 2 newly installed, 0 to remove and 4 not upgraded.
+Need to get 564 kB of archives.
+After this operation, 1596 kB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nginx-common all 1.24.0-2ubuntu7.5 [43.4 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nginx amd64 1.24.0-2ubuntu7.5 [520 kB]
+Fetched 564 kB in 2s (327 kB/s)
+Preconfiguring packages ...
+Selecting previously unselected package nginx-common.
+(Reading database ... 74851 files and directories currently installed.)
+Preparing to unpack .../nginx-common_1.24.0-2ubuntu7.5_all.deb ...
+Unpacking nginx-common (1.24.0-2ubuntu7.5) ...
+Selecting previously unselected package nginx.
+Preparing to unpack .../nginx_1.24.0-2ubuntu7.5_amd64.deb ...
+Unpacking nginx (1.24.0-2ubuntu7.5) ...
+Setting up nginx-common (1.24.0-2ubuntu7.5) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
+Setting up nginx (1.24.0-2ubuntu7.5) ...
+ * Upgrading binary nginx                                                                                   [ OK ]
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for ufw (0.36.2-6) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+ubuntu@primary:~$ sudo systemctl status nginx
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2025-11-20 15:13:59 CET; 1min 41s ago
+       Docs: man:nginx(8)
+    Process: 8718 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCE>
+    Process: 8720 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 8748 (nginx)
+      Tasks: 2 (limit: 1029)
+     Memory: 1.7M (peak: 3.7M)
+        CPU: 12ms
+     CGroup: /system.slice/nginx.service
+             ├─8748 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             └─8751 "nginx: worker process"
+
+Nov 20 15:13:59 primary systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy ser>
+Nov 20 15:13:59 primary systemd[1]: Started nginx.service - A high performance web server and a reverse proxy serv>
+lines 1-16/16 (END)
+ubuntu@primary:~$ sudo nano /etc/nginx/sites-available/default
+ubuntu@primary:~$ exit
+logout
+PS C:\WINDOWS\System32> multipass stop primary
+PS C:\WINDOWS\System32> multipass clone primary --name worker-1
+Cloned from primary to worker-1.
+PS C:\WINDOWS\System32> multipass clone primary --name worker-2
+Cloned from primary to worker-2.
+PS C:\WINDOWS\System32> multipass start primary worker-1 worker-2
+PS C:\WINDOWS\System32> multipass list
+Name                    State             IPv4             Image
+primary                 Running           172.20.221.96    Ubuntu 24.04 LTS
+worker-1                Running           172.20.212.61    Ubuntu 24.04 LTS
+worker-2                Running           172.20.213.117   Ubuntu 24.04 LTS
+PS C:\WINDOWS\System32> shell primary
+shell : Le terme «shell» n'est pas reconnu comme nom d'applet de commande, fonction, fichier de script ou
+programme exécutable. Vérifiez l'orthographe du nom, ou si un chemin d'accès existe, vérifiez que le chemin
+d'accès est correct et réessayez.
+Au caractère Ligne:1 : 1
++ shell primary
++ ~~~~~
+    + CategoryInfo          : ObjectNotFound: (shell:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\WINDOWS\System32> multipass shell primary
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-87-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Nov 20 16:35:30 CET 2025
+
+  System load:  0.73              Processes:             103
+  Usage of /:   50.8% of 3.80GB   Users logged in:       0
+  Memory usage: 20%               IPv4 address for eth0: 172.20.221.96
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+10 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Thu Nov 20 15:03:06 2025 from 172.20.208.1
+ubuntu@primary:~$ sudo nano /etc/nginx/sites-available/default
+ubuntu@primary:~$ sudo sysy
+sudo: sysy: command not found
+ubuntu@primary:~$ sudo systemctl reload nginx
+ubuntu@primary:~$ sudo nano /etc/nginx/sites-available/default
+ubuntu@primary:~$ curl http://localhost
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+ubuntu@primary:~$ multipass list
+Command 'multipass' not found, but can be installed with:
+sudo snap install multipass
+ubuntu@primary:~$ exit
+logout
+PS C:\WINDOWS\System32> multipass list
+Name                    State             IPv4             Image
+primary                 Running           172.20.221.96    Ubuntu 24.04 LTS
+worker-1                Running           172.20.212.61    Ubuntu 24.04 LTS
+worker-2                Running           172.20.213.117   Ubuntu 24.04 LTS
+PS C:\WINDOWS\System32> multipass shell worker-1
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-87-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Nov 20 16:47:46 CET 2025
+
+  System load:  0.0               Processes:             99
+  Usage of /:   50.8% of 3.80GB   Users logged in:       0
+  Memory usage: 22%               IPv4 address for eth0: 172.20.212.61
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+10 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Thu Nov 20 15:03:06 2025 from 172.20.208.1
+ubuntu@worker-1:~$ ls /var/www/html/
+index.nginx-debian.html
+ubuntu@worker-1:~$ curl localhost/index.nginx-debian.html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+ubuntu@worker-1:~$ sudo mv /var/www/html/index.nginx-debian.html /var/www/html/index.html
+ubuntu@worker-1:~$ sudo nano  /var/www/html/index.html
+ubuntu@worker-1:~$ sudo  systemctl reload nginx
+ubuntu@worker-1:~$ sudo nano /var
+ubuntu@worker-1:~$ sudo /var/www/html/index.html
+sudo: /var/www/html/index.html: command not found
+ubuntu@worker-1:~$ sudo mv /var/www/html/index.nginx-debian.html /var/www/html/index.html
+mv: cannot stat '/var/www/html/index.nginx-debian.html': No such file or directory
+ubuntu@worker-1:~$ sudo nano  /var/www/html/index.html
+ubuntu@worker-1:~$ exit
+logout
+PS C:\WINDOWS\System32> multipass shell worker-2
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-87-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Nov 20 16:56:39 CET 2025
+
+  System load:  0.0               Processes:             99
+  Usage of /:   50.8% of 3.80GB   Users logged in:       0
+  Memory usage: 22%               IPv4 address for eth0: 172.20.213.117
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+10 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Thu Nov 20 15:03:06 2025 from 172.20.208.1
+ubuntu@worker-2:~$  sudo mv /var/www/html/index.nginx-debian.html /var/www/html/index.html
+ubuntu@worker-2:~$  sudo nano  /var/www/html/index.html
+ubuntu@worker-2:~$ sudo systemctl reload nginx
+ubuntu@worker-2:~$ exit*
+exit*: command not found
+ubuntu@worker-2:~$ exit
+logout
+PS C:\WINDOWS\System32> multipass shell worker-1
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-87-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Nov 20 17:06:53 CET 2025
+
+  System load:  0.0               Processes:             99
+  Usage of /:   50.8% of 3.80GB   Users logged in:       0
+  Memory usage: 22%               IPv4 address for eth0: 172.20.212.61
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+10 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Thu Nov 20 16:47:46 2025 from 172.20.208.1
+ubuntu@worker-1:~$ sudo nano  /var/www/html/index.html
+ubuntu@worker-1:~$

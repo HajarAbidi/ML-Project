@@ -1,0 +1,17 @@
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & outputs
+data/
+models/
+outputs/
+
+# Temporary notebooks
+Untitled.ipynb
+Untitled1.ipynb
+Untitled2.ipynb
+
+# Python
+__pycache__/
+*.pyc
+.env
